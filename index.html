@@ -1,0 +1,4330 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="依依背单词" />
+    <meta name="theme-color" content="#f8fbf8" />
+    <meta name="description" content="依依的高考英语词汇手机背诵 App" />
+    <title>依依背单词</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="icon" href="data:," />
+    <style>:root {
+  color: #101615;
+  background: #f8fbf8;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  --ink: #101615;
+  --muted: #717b79;
+  --line: #e5ece9;
+  --soft: #eef8f5;
+  --teal: #08a99d;
+  --teal-dark: #087f77;
+  --amber: #f0a000;
+  --red: #dc5f58;
+  --page: #f8fbf8;
+  --surface: #ffffff;
+  --shadow: 0 14px 36px rgba(37, 72, 65, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(circle at 10% 22%, rgba(8, 169, 157, 0.07), transparent 30%),
+    linear-gradient(180deg, #fbfdfc 0%, var(--page) 58%, #ffffff 100%);
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(8, 169, 157, 0.32);
+  outline-offset: 3px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  margin: 0 auto;
+  max-width: 430px;
+  min-height: 100vh;
+  padding: max(18px, env(safe-area-inset-top)) 20px max(92px, env(safe-area-inset-bottom));
+  position: relative;
+}
+
+.topbar {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 10px;
+}
+
+.topbar h2 {
+  font-size: 1.72rem;
+  letter-spacing: 0;
+  line-height: 1.08;
+  margin: 0 0 6px;
+}
+
+.topbar p {
+  color: var(--muted);
+  font-size: 0.96rem;
+  margin: 0;
+}
+
+.topbar strong {
+  color: var(--teal-dark);
+}
+
+.streak {
+  align-items: flex-end;
+  background: transparent;
+  display: grid;
+  gap: 1px;
+  padding: 2px 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.streak span {
+  color: var(--amber);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.streak strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.day-tabs {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 22px 0 18px;
+}
+
+.day-tabs button {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #5f6967;
+  display: grid;
+  font-weight: 800;
+  min-height: 48px;
+  padding: 6px 0;
+}
+
+.day-tabs button span {
+  color: #99a2a0;
+  font-size: 0.61rem;
+  font-weight: 700;
+}
+
+.day-tabs button.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  box-shadow: 0 10px 20px rgba(8, 169, 157, 0.25);
+  color: #ffffff;
+}
+
+.day-tabs button.active span {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.track-tabs {
+  align-items: center;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  margin-bottom: 18px;
+}
+
+.track-tabs button {
+  background: transparent;
+  border: 2px solid #dfe5e3;
+  border-radius: 999px;
+  color: #646d6b;
+  font-weight: 800;
+  min-height: 48px;
+  padding: 0 14px;
+}
+
+.track-tabs button.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  box-shadow: 0 12px 28px rgba(8, 169, 157, 0.24);
+  color: #fff;
+}
+
+.track-tabs .plan-button {
+  border-color: transparent;
+  color: var(--teal-dark);
+  padding-inline: 4px;
+}
+
+.word-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(211, 226, 221, 0.85);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  min-height: 492px;
+  padding: 20px 20px 18px;
+  position: relative;
+}
+
+.card-meta {
+  align-items: center;
+  color: #8e9896;
+  display: flex;
+  font-size: 0.92rem;
+  font-weight: 800;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.card-meta span:first-child {
+  background: var(--soft);
+  border-radius: 9px;
+  color: var(--teal-dark);
+  padding: 5px 9px;
+}
+
+.word-audio {
+  background: #e8f7f3;
+  border-radius: 50%;
+  color: var(--teal-dark);
+  font-size: 0.92rem;
+  font-weight: 900;
+  height: 44px;
+  position: absolute;
+  right: 22px;
+  top: 74px;
+  width: 44px;
+}
+
+.word-card h1 {
+  font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-size: clamp(2.8rem, 13vw, 4.3rem);
+  letter-spacing: 0;
+  line-height: 1.02;
+  margin: 28px 42px 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.phonetic {
+  color: #929a98;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  margin: 0 0 22px;
+  text-align: center;
+}
+
+.meaning {
+  background: #f1f7f5;
+  border: 1px dashed #cfe0dc;
+  border-radius: 15px;
+  display: block;
+  min-height: 58px;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.meaning p {
+  color: #8a9491;
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0;
+  padding: 16px;
+}
+
+.meaning.is-visible {
+  background: transparent;
+  border-color: transparent;
+}
+
+.meaning.is-visible p {
+  color: var(--ink);
+  font-size: 1.32rem;
+  padding-inline: 0;
+}
+
+.detail-row {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 58px 1fr;
+  padding: 16px 0 0;
+}
+
+.detail-row + .detail-row {
+  margin-top: 14px;
+}
+
+.detail-row strong {
+  color: var(--teal-dark);
+  font-size: 1rem;
+}
+
+.detail-row p {
+  color: #333b3a;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.source-line {
+  align-items: center;
+  color: #7b8583;
+  display: flex;
+  font-size: 0.84rem;
+  font-weight: 700;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.source-line span:first-child,
+.row-tag {
+  background: #e9f7f4;
+  border-radius: 8px;
+  color: var(--teal-dark);
+  padding: 3px 7px;
+}
+
+.action-bar {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 14px 0 18px;
+}
+
+.rate {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(32, 50, 47, 0.08);
+  display: grid;
+  gap: 4px;
+  min-height: 76px;
+  padding: 12px 8px;
+}
+
+.rate strong {
+  font-size: 1rem;
+}
+
+.rate span {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.rate.unknown strong {
+  color: var(--red);
+}
+
+.rate.maybe strong {
+  color: var(--amber);
+}
+
+.rate.known {
+  border-color: var(--teal);
+}
+
+.rate.known strong {
+  color: var(--teal-dark);
+}
+
+.drawer {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 28px rgba(37, 72, 65, 0.08);
+  margin: 0 -20px;
+  padding: 12px 20px 22px;
+}
+
+.drawer-handle {
+  background: #c3cac8;
+  border-radius: 999px;
+  height: 6px;
+  margin: 0 auto 16px;
+  width: 54px;
+}
+
+.drawer-summary {
+  align-items: center;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: auto 1fr auto;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.mini-progress {
+  background: #e8eeec;
+  border-radius: 999px;
+  height: 9px;
+  overflow: hidden;
+}
+
+.mini-progress span {
+  background: var(--teal);
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+}
+
+.word-list {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  max-height: 252px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.word-row {
+  align-items: center;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 30px minmax(74px, 1fr) minmax(94px, 1.25fr) auto;
+  min-height: 52px;
+  padding: 8px 0;
+  text-align: left;
+  width: 100%;
+}
+
+.word-row.is-current {
+  background: #f2faf8;
+}
+
+.row-number {
+  color: #9ba3a1;
+  font-weight: 800;
+  text-align: center;
+}
+
+.row-word {
+  font-size: 1rem;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-meaning {
+  color: #596360;
+  font-size: 0.88rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.row-tag.known {
+  background: #e8f8f2;
+  color: #07825d;
+}
+
+.row-tag.maybe {
+  background: #fff5dc;
+  color: #b36f00;
+}
+
+.row-tag.unknown {
+  background: #feeeee;
+  color: #c94f49;
+}
+
+.bottom-nav {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  box-shadow: 0 14px 34px rgba(31, 55, 51, 0.14);
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  left: 50%;
+  max-width: 390px;
+  padding: 7px;
+  position: fixed;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  z-index: 5;
+}
+
+.bottom-nav button {
+  background: transparent;
+  border-radius: 999px;
+  color: #65706d;
+  font-size: 0.94rem;
+  font-weight: 900;
+  min-height: 42px;
+}
+
+.bottom-nav button.active {
+  background: var(--teal);
+  color: #fff;
+}
+
+.bottom-nav span {
+  opacity: 0.8;
+}
+
+.empty-state,
+.progress-screen {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.eyebrow {
+  color: var(--teal-dark);
+  font-size: 0.86rem;
+  font-weight: 900;
+  margin: 0 0 8px;
+}
+
+.empty-state h2,
+.progress-screen h2 {
+  font-size: 1.7rem;
+  line-height: 1.18;
+  margin: 0 0 18px;
+}
+
+.primary-action,
+.reset-button {
+  background: var(--teal);
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 900;
+  min-height: 48px;
+  padding: 0 18px;
+}
+
+.summary-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 18px 0 22px;
+}
+
+.summary-grid div {
+  background: #f4f8f7;
+  border-radius: 16px;
+  display: grid;
+  gap: 4px;
+  min-height: 82px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.summary-grid strong {
+  color: var(--teal-dark);
+  font-size: 1.7rem;
+}
+
+.summary-grid span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.day-progress-list {
+  display: grid;
+  gap: 12px;
+}
+
+.day-progress {
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr auto;
+  padding: 0 0 12px;
+  text-align: left;
+}
+
+.day-progress span,
+.day-progress strong {
+  font-weight: 900;
+}
+
+.day-progress i {
+  background: #e8eeec;
+  border-radius: 999px;
+  display: block;
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+}
+
+.day-progress b {
+  background: var(--teal);
+  display: block;
+  height: 100%;
+}
+
+.reset-button {
+  background: #f3f5f4;
+  color: #5a6562;
+  margin-top: 18px;
+  width: 100%;
+}
+
+@media (max-width: 370px) {
+  .app-shell {
+    padding-inline: 14px;
+  }
+
+  .track-tabs {
+    gap: 8px;
+  }
+
+  .word-card {
+    padding-inline: 16px;
+  }
+
+  .action-bar {
+    gap: 8px;
+  }
+
+  .rate {
+    padding-inline: 4px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+const vocabItems = [
+  {
+    "id": "basic-001",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 1,
+    "word": "be",
+    "phonetic": "[bi]",
+    "meaning": "v. 是；存在",
+    "example": "I am a student. / She is beautiful. / They are here.",
+    "note": "最基础动词。现在时： am/is/are；过去时： was/were；完成时：been。决定 整个句子结构。"
+  },
+  {
+    "id": "basic-002",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 2,
+    "word": "have",
+    "phonetic": "[hæv]",
+    "meaning": "v. 有；完成时助动词",
+    "example": "I have a book. / She has finished. / I have been here.",
+    "note": "两个用法：①拥有：I have a pen；②完成时：I have done it。变形：has(第三人称)/had(过去式)"
+  },
+  {
+    "id": "basic-003",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 3,
+    "word": "do",
+    "phonetic": "[du]",
+    "meaning": "v. 做；助动词",
+    "example": "What do you do? / I don't understand. / Do you like it?",
+    "note": "①动词：Do homework；②助动词：Do you like it?（疑问）/ I don't know（否定）。后跟动词 原形。"
+  },
+  {
+    "id": "basic-004",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 4,
+    "word": "can",
+    "phonetic": "[kæn]",
+    "meaning": "aux.v. 能；可以",
+    "example": "I can speak English. / Can you help me? / She can't drive.",
+    "note": "表能力或可能。肯定：I can swim；否定：I cannot swim； 过去式：could。后跟动词原形。"
+  },
+  {
+    "id": "basic-005",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 5,
+    "word": "will",
+    "phonetic": "[wɪl]",
+    "meaning": "aux.v. 将要",
+    "example": "I will help you. / She won't be here. / Will they come?",
+    "note": "表将来时。I will go tomorrow. / Will you come?（疑问）/ I won't go（否定）。后跟动词原形。"
+  },
+  {
+    "id": "basic-006",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 6,
+    "word": "should",
+    "phonetic": "[ʃʊd]",
+    "meaning": "aux.v. 应该",
+    "example": "You should listen. / He should help. / I shouldn't be late.",
+    "note": "表建议或责任。You should study hard. / You shouldn't waste time. 后跟动词原形。"
+  },
+  {
+    "id": "basic-007",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 7,
+    "word": "may",
+    "phonetic": "[meɪ]",
+    "meaning": "aux.v. 可能；可以",
+    "example": "You may go. / It may be difficult. / May I come in?",
+    "note": "①可能：It may rain；②允许： May I go?（比较正式）。后跟动词原形。"
+  },
+  {
+    "id": "basic-008",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 8,
+    "word": "must",
+    "phonetic": "[mʌst]",
+    "meaning": "aux.v. 必须；一定",
+    "example": "You must follow rules. / She must be at home. / We must leave.",
+    "note": "①必须：You must finish it；② 推测：He must be tired（一定 很累）。后跟动词原形。"
+  },
+  {
+    "id": "basic-009",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 9,
+    "word": "need",
+    "phonetic": "[niːd]",
+    "meaning": "v./aux.v. 需要",
+    "example": "I need a pen. / Do you need help? / They need time.",
+    "note": "①普通动词：I need help；②助 动词：Need I go?（主要在否定 疑问）。后跟动词原形。"
+  },
+  {
+    "id": "basic-010",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 10,
+    "word": "seem",
+    "phonetic": "[siːm]",
+    "meaning": "v. 似乎；看起来",
+    "example": "It seems impossible. / He seems tired. / They seem worried.",
+    "note": "后跟形容词或动词。It seems difficult / She seems happy. 表示表面现象。"
+  },
+  {
+    "id": "basic-011",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 11,
+    "word": "say",
+    "phonetic": "[seɪ]",
+    "meaning": "v. 说；讲",
+    "example": "What did you say? / She says she likes it. / They said they'd come.",
+    "note": "最基础的说话动词。直接说：He said \"Hello\"; 间接说：He said he was happy. 过去式：said。"
+  },
+  {
+    "id": "basic-012",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 12,
+    "word": "tell",
+    "phonetic": "[tel]",
+    "meaning": "v. 告诉；讲",
+    "example": "Tell me your name. / She told him the story. / I told you.",
+    "note": "告诉某人某事。需要宾语。Tell me the truth. 与say不同，say 后不一定跟人物。"
+  },
+  {
+    "id": "basic-013",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 13,
+    "word": "think",
+    "phonetic": "[θɪŋk]",
+    "meaning": "v. 想；认为",
+    "example": "I think so. / What do you think? / She thinks it's difficult.",
+    "note": "表思考或观点。I think it's good. / What do you think? 过去式： thought。"
+  },
+  {
+    "id": "basic-014",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 14,
+    "word": "know",
+    "phonetic": "[noʊ]",
+    "meaning": "v. 知道；了解",
+    "example": "I know the truth. / Do you know English? / She knows how to swim.",
+    "note": "表确定的知识。I know the answer. / Do you know him? 与 think不同，know更确定。"
+  },
+  {
+    "id": "basic-015",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 15,
+    "word": "come",
+    "phonetic": "[kʌm]",
+    "meaning": "v. 来；来到",
+    "example": "Come in, please. / She comes every day. / They will come soon.",
+    "note": "向说话人靠近。Come here! / Will you come tomorrow? 过去 式：came。与go相反。"
+  },
+  {
+    "id": "basic-016",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 16,
+    "word": "go",
+    "phonetic": "[ɡoʊ]",
+    "meaning": "v. 去；离开",
+    "example": "Let's go! / I go to school daily. / They went to the park.",
+    "note": "离开说话人。Go to school. / Where did you go? 过去式： went。与come相反。"
+  },
+  {
+    "id": "basic-017",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 17,
+    "word": "make",
+    "phonetic": "[meɪk]",
+    "meaning": "v. 制作；使",
+    "example": "Make a decision. / She makes me happy. / I made a mistake.",
+    "note": "意思很多。常见搭配：make a decision（决定）、make a mistake（犯错）。过去式： made。"
+  },
+  {
+    "id": "basic-018",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 18,
+    "word": "get",
+    "phonetic": "[ɡet]",
+    "meaning": "v. 得到；变成；到达",
+    "example": "Get ready! / I got a gift. / She gets tired easily.",
+    "note": "多义词。get a book（得到）/ get angry（变生气）/ get home （到家）。过去式：got。"
+  },
+  {
+    "id": "basic-019",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 19,
+    "word": "give",
+    "phonetic": "[ɡɪv]",
+    "meaning": "v. 给；递",
+    "example": "Give me your hand. / He gave her a flower. / Please give me time.",
+    "note": "表给予。Give me the book. / She gave him a gift. 搭配：give sb. sth. 过去式：gave。"
+  },
+  {
+    "id": "basic-020",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "最重要的助动词和基础动词",
+    "indexInDay": 20,
+    "word": "take",
+    "phonetic": "[teɪk]",
+    "meaning": "v. 拿；花费",
+    "example": "Take a look. / This takes time. / I took a picture.",
+    "note": "多个意思。take the book（拿） / it takes time（花时间）/ take a look（看一眼）。过去式：took。"
+  },
+  {
+    "id": "basic-021",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 1,
+    "word": "I",
+    "phonetic": "[aɪ]",
+    "meaning": "pron. 我（主语）",
+    "example": "I like English. / I am here. / I think so.",
+    "note": "主语形式，说话人自己。I am a student. 与me不同：I表主语， me表宾语。动词变形： am/was。"
+  },
+  {
+    "id": "basic-022",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 2,
+    "word": "me",
+    "phonetic": "[mi]",
+    "meaning": "pron. 我（宾语）",
+    "example": "Help me! / Tell me the truth. / She called me.",
+    "note": "宾语形式，接在动词或介词后。 Give me the book. / Call me tomorrow. 与I不同。"
+  },
+  {
+    "id": "basic-023",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 3,
+    "word": "he",
+    "phonetic": "[hi]",
+    "meaning": "pron. 他（主语）",
+    "example": "He comes here. / He is happy. / He will go.",
+    "note": "男性，主语位置。He is a teacher. 第三人称单数，动词加 s：is, was, has等。"
+  },
+  {
+    "id": "basic-024",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 4,
+    "word": "him",
+    "phonetic": "[hɪm]",
+    "meaning": "pron. 他（宾语）",
+    "example": "Help him! / She likes him. / I told him.",
+    "note": "男性，宾语位置。Give him the book. / I saw him. 与he不同， 作宾语用him。"
+  },
+  {
+    "id": "basic-025",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 5,
+    "word": "she",
+    "phonetic": "[ʃi]",
+    "meaning": "pron. 她（主语）",
+    "example": "She comes here. / She is beautiful. / She will help.",
+    "note": "女性，主语位置。She is a nurse. 第三人称单数，动词加s。与he 用法相同。"
+  },
+  {
+    "id": "basic-026",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 6,
+    "word": "her",
+    "phonetic": "[hɜːr]",
+    "meaning": "pron. 她（宾语）",
+    "example": "Help her! / He likes her. / I told her.",
+    "note": "女性，宾语位置。Give her the book. / I saw her. 与she不同， 作宾语用her。"
+  },
+  {
+    "id": "basic-027",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 7,
+    "word": "it",
+    "phonetic": "[ɪt]",
+    "meaning": "pron. 它（中性）",
+    "example": "It is beautiful. / I found it. / It belongs to me.",
+    "note": "物体或动物。It is a cat. / I like it. 可作主语或宾语。是最常用的代 词。"
+  },
+  {
+    "id": "basic-028",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 8,
+    "word": "we",
+    "phonetic": "[wi]",
+    "meaning": "pron. 我们（主语）",
+    "example": "We like it. / We are here. / We will go.",
+    "note": "多个人包括说话者，主语位置。 We are friends. 第一人称复数， 动词用原形：are, were。"
+  },
+  {
+    "id": "basic-029",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 9,
+    "word": "us",
+    "phonetic": "[ʌs]",
+    "meaning": "pron. 我们（宾语）",
+    "example": "Help us! / He saw us. / Follow us!",
+    "note": "多个人，宾语位置。Give us time. / Teach us English. 与we 不同，作宾语用us。"
+  },
+  {
+    "id": "basic-030",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 10,
+    "word": "you",
+    "phonetic": "[ju]",
+    "meaning": "pron. 你/你们",
+    "example": "You come here. / I know you. / Do you agree?",
+    "note": "听话者。主语或宾语形式相同。 You are smart. / I like you. 单复 数形式一样。"
+  },
+  {
+    "id": "basic-031",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 11,
+    "word": "they",
+    "phonetic": "[ðeɪ]",
+    "meaning": "pron. 他们/她们/它们 （主语）",
+    "example": "They like it. / They are here. / They will help.",
+    "note": "多个人或物，主语位置。They are students. 第三人称复数，动词用原形：are, were。"
+  },
+  {
+    "id": "basic-032",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 12,
+    "word": "them",
+    "phonetic": "[ðem]",
+    "meaning": "pron. 他们/她们/它们 （宾语）",
+    "example": "Help them! / I saw them. / She likes them.",
+    "note": "多个人或物，宾语位置。I know them. / Give them books. 与 they不同，作宾语用them。"
+  },
+  {
+    "id": "basic-033",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 13,
+    "word": "this",
+    "phonetic": "[ðɪs]",
+    "meaning": "pron./adj. 这；这个",
+    "example": "This is mine. / I like this. / This book is interesting.",
+    "note": "指近的人或物。This is good. / I like this book. 距离近或时间近。 复数：these。"
+  },
+  {
+    "id": "basic-034",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 14,
+    "word": "that",
+    "phonetic": "[ðæt]",
+    "meaning": "pron./adj. 那；那个",
+    "example": "That is not mine. / I like that. / That book is old.",
+    "note": "指远的人或物。That is bad. / I like that book. 距离远或时间 远。复数：those。"
+  },
+  {
+    "id": "basic-035",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 15,
+    "word": "which",
+    "phonetic": "[wɪtʃ]",
+    "meaning": "pron./adj. 哪个",
+    "example": "Which one is yours? / Which color do you prefer? / The house which we saw...",
+    "note": "疑问词，问选择。Which book do you like? 既是疑问词，也可 引导定语从句。"
+  },
+  {
+    "id": "basic-036",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 16,
+    "word": "what",
+    "phonetic": "[wʌt]",
+    "meaning": "pron./adj. 什么",
+    "example": "What is your name? / What happened? / I don't know what you mean.",
+    "note": "疑问词，问事物。What is this? / What do you like? 最基础的疑问 词。"
+  },
+  {
+    "id": "basic-037",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 17,
+    "word": "who",
+    "phonetic": "[huː]",
+    "meaning": "pron. 谁",
+    "example": "Who is she? / Who did you meet? / Who comes here?",
+    "note": "疑问词，问人。Who is he? / Who saw you? 与what不同， who问人，what问物。"
+  },
+  {
+    "id": "basic-038",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 18,
+    "word": "where",
+    "phonetic": "[wɛr]",
+    "meaning": "adv. 哪里；在哪里",
+    "example": "Where are you from? / Where is he now? / I don't know where.",
+    "note": "疑问词，问地点。Where is the library? / Where do you go? 问 地点或位置。"
+  },
+  {
+    "id": "basic-039",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 19,
+    "word": "when",
+    "phonetic": "[wen]",
+    "meaning": "adv. 什么时候",
+    "example": "When is the meeting? / When do you usually wake up? / I know when.",
+    "note": "疑问词，问时间。When will you come? / When did it happen? 既是疑问词，也可引导时间从 句。"
+  },
+  {
+    "id": "basic-040",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "代词和疑问词",
+    "indexInDay": 20,
+    "word": "why",
+    "phonetic": "[waɪ]",
+    "meaning": "adv. 为什么",
+    "example": "Why don't you go? / Why is she sad? / I don't know why.",
+    "note": "疑问词，问原因。Why are you late? / Why do you like it? 答案 常以because开头。"
+  },
+  {
+    "id": "basic-041",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 1,
+    "word": "in",
+    "phonetic": "[ɪn]",
+    "meaning": "prep. 在...里；在...内",
+    "example": "I am in the classroom. / The book is in the bag. / What's in the box?",
+    "note": "表范围内。in the room（房间 里）/ in China（中国）/ in summer（夏天）。反义词：out of。"
+  },
+  {
+    "id": "basic-042",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 2,
+    "word": "on",
+    "phonetic": "[ɑːn]",
+    "meaning": "prep. 在...上；在...上面",
+    "example": "The book is on the desk. / There's a picture on the wall. / Meet on Friday.",
+    "note": "表表面或接触。on the table （桌子上）/ on Monday（周 一）/ on the wall（墙上）。"
+  },
+  {
+    "id": "basic-043",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 3,
+    "word": "at",
+    "phonetic": "[æt]",
+    "meaning": "prep. 在...地点；在...时 刻",
+    "example": "I am at home. / See you at noon. / She works at a hospital.",
+    "note": "表具体点。at school（学校）/ at 8 o'clock（8点）/ at home （家）。in表范围，at表具体 点。"
+  },
+  {
+    "id": "basic-044",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 4,
+    "word": "from",
+    "phonetic": "[frʌm]",
+    "meaning": "prep. 来自；从",
+    "example": "I come from China. / Where are you from? / He is from New York.",
+    "note": "表起点或来源。come from（来 自）/ from Monday to Friday （从周一到周五）。"
+  },
+  {
+    "id": "basic-045",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 5,
+    "word": "to",
+    "phonetic": "[tu]",
+    "meaning": "prep. 到；向",
+    "example": "I go to the library. / Send it to her. / It belongs to me.",
+    "note": "表目的地。go to school（去学 校）/ talk to me（和我讲话）。 注意：to school前不加the。"
+  },
+  {
+    "id": "basic-046",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 6,
+    "word": "with",
+    "phonetic": "[wɪð]",
+    "meaning": "prep. 和；用；伴随",
+    "example": "I play with her. / He came with his sister. / Cut it with a knife.",
+    "note": "和谁一起或用什么工具。with my friends（和朋友一起）/ with a pen（用钢笔）。"
+  },
+  {
+    "id": "basic-047",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 7,
+    "word": "by",
+    "phonetic": "[baɪ]",
+    "meaning": "prep. 被；由...创造；通 过",
+    "example": "The book was written by him. / I go by bus. / Finished by tomorrow.",
+    "note": "表执行者或方式。written by （由...写）/ by bus（坐公交）/ by tomorrow（到明天）。"
+  },
+  {
+    "id": "basic-048",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 8,
+    "word": "about",
+    "phonetic": "[əˈbaʊt]",
+    "meaning": "prep. 关于；大约",
+    "example": "Tell me about yourself. / It costs about 100 yuan. / What are you talking about?",
+    "note": "主题或大概数量。book about animals（关于动物的书）/ about 10 people（大约10 人）。"
+  },
+  {
+    "id": "basic-049",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 9,
+    "word": "of",
+    "phonetic": "[əv]",
+    "meaning": "prep. 的；属于",
+    "example": "The leg of the table. / A lot of people. / Most of them.",
+    "note": "表所有格或部分。the color of the sky（天空的颜色）/ a cup of tea（一杯茶）。"
+  },
+  {
+    "id": "basic-050",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 10,
+    "word": "for",
+    "phonetic": "[fɔːr]",
+    "meaning": "prep. 为了；给；持续",
+    "example": "This is for you. / I am for this plan. / Work for an hour.",
+    "note": "多个意思。for example（举 例）/ for you（为你）/ for five days（5天）。"
+  },
+  {
+    "id": "basic-051",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 11,
+    "word": "between",
+    "phonetic": "[bɪˈtwiːn]",
+    "meaning": "prep. 在...之间",
+    "example": "This is between me and you. / Choose between A and B. / Keep it between us.",
+    "note": "表两个之间。between you and me（你我之间）/ between 1 and 10（1和10之间）。"
+  },
+  {
+    "id": "basic-052",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 12,
+    "word": "before",
+    "phonetic": "[bɪˈfɔːr]",
+    "meaning": "prep./conj. 在...之前",
+    "example": "Come before 5 o'clock. / I saw him before. / Before you leave.",
+    "note": "表时间或空间的前。before Monday（周一前）。既是介词 也是连接词。"
+  },
+  {
+    "id": "basic-053",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 13,
+    "word": "after",
+    "phonetic": "[ˈæftər]",
+    "meaning": "prep./conj. 在...之后",
+    "example": "See you after class. / Day after day. / After you, please.",
+    "note": "表时间或顺序的后。after school （放学后）。既是介词也是连接 词。"
+  },
+  {
+    "id": "basic-054",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 14,
+    "word": "because",
+    "phonetic": "[bɪˈkɔːz]",
+    "meaning": "conj. 因为",
+    "example": "I can't come because I'm busy. / Why? Because I said so. / I like it because it's fun.",
+    "note": "表原因，连接两个句子。I am late because I slept late. why 的答案常以because开头。"
+  },
+  {
+    "id": "basic-055",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 15,
+    "word": "but",
+    "phonetic": "[bʌt]",
+    "meaning": "conj. 但是；然而",
+    "example": "She is kind but strict. / I want to go, but I'm busy. / Not here but there.",
+    "note": "表转折或对比。I like it, but it's expensive.（喜欢但贵）。与so 相反。"
+  },
+  {
+    "id": "basic-056",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 16,
+    "word": "and",
+    "phonetic": "[ənd]",
+    "meaning": "conj. 和；并且",
+    "example": "You and I. / Big and beautiful. / Study and work.",
+    "note": "连接相等内容。I like books and movies.（喜欢书和电影）。最常 见的连接词。"
+  },
+  {
+    "id": "basic-057",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 17,
+    "word": "or",
+    "phonetic": "[ɔːr]",
+    "meaning": "conj. 或者；还是",
+    "example": "You or me? / Read or write. / Stay or leave?",
+    "note": "表选择。Do you want tea or coffee?（要茶还是咖啡？）。表 选项。"
+  },
+  {
+    "id": "basic-058",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 18,
+    "word": "so",
+    "phonetic": "[soʊ]",
+    "meaning": "conj. 所以；因此",
+    "example": "I love it so much. / The weather is nice, so let's go out. / He was sick, so he didn't come.",
+    "note": "表结果。I'm busy, so I can't come.（忙所以不能来）。与 because相反。"
+  },
+  {
+    "id": "basic-059",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 19,
+    "word": "if",
+    "phonetic": "[ɪf]",
+    "meaning": "conj. 如果；是否",
+    "example": "If it rains, we'll stay home. / I wonder if you know. / What if I don't go?",
+    "note": "表条件。If you study hard, you will succeed.（努力学习就成 功）。也表是否。"
+  },
+  {
+    "id": "basic-060",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "介词和连接词",
+    "indexInDay": 20,
+    "word": "when",
+    "phonetic": "[wen]",
+    "meaning": "conj. 当...的时候",
+    "example": "When you finish, tell me. / It was sunny when I arrived. / When did you see him?",
+    "note": "表时间，连接两个句子。When I was young, I liked to play.（小时候喜欢玩）。"
+  },
+  {
+    "id": "basic-061",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 1,
+    "word": "make a decision",
+    "phonetic": "[meɪk ə dɪˈsɪʒən]",
+    "meaning": "phr. 做决定",
+    "example": "Make a good decision. / She made a difficult decision. / We need to make a decision.",
+    "note": "表示做出决定。I made a decision.（我做了决定）。 make的重要搭配。"
+  },
+  {
+    "id": "basic-062",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 2,
+    "word": "take a look",
+    "phonetic": "[teɪk ə lʊk]",
+    "meaning": "phr. 看一眼；看看",
+    "example": "Take a look! / Can I take a look? / He took a look around. / Take a good look.",
+    "note": "表示简单地看。Take a look at this.（看看这个）。比look更 casual。"
+  },
+  {
+    "id": "basic-063",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 3,
+    "word": "give up",
+    "phonetic": "[ɡɪv ʌp]",
+    "meaning": "phr. 放弃",
+    "example": "Never give up your dreams. / I gave up trying. / Don't give up so easily.",
+    "note": "表放弃。Don't give up!（不要 放弃！）。高考高频短语。"
+  },
+  {
+    "id": "basic-064",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 4,
+    "word": "take care of",
+    "phonetic": "[teɪk kɛr əv]",
+    "meaning": "phr. 照顾；处理",
+    "example": "Take care of yourself. / She takes care of her sister. / Take care of this matter.",
+    "note": "表照顾或处理。I'll take care of it.（我来处理）。表负责任的照顾。"
+  },
+  {
+    "id": "basic-065",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 5,
+    "word": "get along",
+    "phonetic": "[ɡet əˈlɔːŋ]",
+    "meaning": "phr. 相处；进展",
+    "example": "Get along with your classmates. / They get along well. / We don't get along.",
+    "note": "表相处。How do you get along with her?（和她相处得怎 样？）。表人与人的关系。"
+  },
+  {
+    "id": "basic-066",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 6,
+    "word": "get ready",
+    "phonetic": "[ɡet ˈredi]",
+    "meaning": "phr. 准备好",
+    "example": "Get ready quickly! / We need to get ready. / She's getting ready to leave.",
+    "note": "表做准备。Get ready for the exam.（为考试做准备）。表装 备好。"
+  },
+  {
+    "id": "basic-067",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 7,
+    "word": "turn on",
+    "phonetic": "[tɜːrn ɑːn]",
+    "meaning": "phr. 打开；启动",
+    "example": "Turn on the fan. / The lights turned on. / Can you turn on the music?",
+    "note": "表打开设备。turn on the light （打开灯）。与turn off相反。"
+  },
+  {
+    "id": "basic-068",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 8,
+    "word": "turn off",
+    "phonetic": "[tɜːrn ɔːf]",
+    "meaning": "phr. 关闭；关掉",
+    "example": "Turn off the TV. / Don't forget to turn off the computer. / The light turned off.",
+    "note": "表关闭设备。turn off the light （关灯）。与turn on相反。"
+  },
+  {
+    "id": "basic-069",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 9,
+    "word": "look for",
+    "phonetic": "[lʊk fɔːr]",
+    "meaning": "phr. 寻找；寻求",
+    "example": "Looking for a job. / I looked for him everywhere. / Are you looking for something?",
+    "note": "表努力寻找。I'm looking for my keys.（我在找钥匙）。表主 动搜索。"
+  },
+  {
+    "id": "basic-070",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 10,
+    "word": "look after",
+    "phonetic": "[lʊk ˈæftər]",
+    "meaning": "phr. 照顾；照看",
+    "example": "She looks after her parents. / Look after yourself! / Who looks after the children?",
+    "note": "表照顾某人或某物。Look after the baby.（照顾婴儿）。表负责 任的照顾。"
+  },
+  {
+    "id": "basic-071",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 11,
+    "word": "look at",
+    "phonetic": "[lʊk æt]",
+    "meaning": "phr. 看；看着",
+    "example": "Look at the blackboard. / Don't look at me like that. / She looks at him lovingly.",
+    "note": "表看或观察。Look at me!（看着我！）。最基础的短语。"
+  },
+  {
+    "id": "basic-072",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 12,
+    "word": "look like",
+    "phonetic": "[lʊk laɪk]",
+    "meaning": "phr. 看起来像；好像",
+    "example": "What does he look like? / It looks like rain. / She looks like a teacher.",
+    "note": "表看起来。She looks like her mother.（像她妈妈）。表外表或 印象。"
+  },
+  {
+    "id": "basic-073",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 13,
+    "word": "wake up",
+    "phonetic": "[weɪk ʌp]",
+    "meaning": "phr. 醒来；叫醒",
+    "example": "Wake up early. / I woke up late. / She wakes him up every morning.",
+    "note": "表睡醒或叫醒。Wake up!（醒 来！）。表从睡眠中醒来。"
+  },
+  {
+    "id": "basic-074",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 14,
+    "word": "come back",
+    "phonetic": "[kʌm bæk]",
+    "meaning": "phr. 回来；返回",
+    "example": "Come back home. / I'll come back later. / They came back yesterday.",
+    "note": "表返回。Come back soon!（快 点回来！）。表返回原地。"
+  },
+  {
+    "id": "basic-075",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 15,
+    "word": "go on",
+    "phonetic": "[ɡoʊ ɑːn]",
+    "meaning": "phr. 继续；发生",
+    "example": "Go on reading. / What's going on here? / She went on talking. / Life goes on.",
+    "note": "表继续。go on doing（继续 做）/ What's going on?（发生 了什么？）。"
+  },
+  {
+    "id": "basic-076",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 16,
+    "word": "hold on",
+    "phonetic": "[hoʊld ɑːn]",
+    "meaning": "phr. 坚持；等等；抓住",
+    "example": "Hold on tight! / Hold on, I'm coming. / Don't hold on to anger. / Can you hold on?",
+    "note": "表坚持或等待。Hold on!（等 等！）/ Hold on to your dreams!（坚持梦想！）。"
+  },
+  {
+    "id": "basic-077",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 17,
+    "word": "move on",
+    "phonetic": "[muːv ɑːn]",
+    "meaning": "phr. 前进；继续",
+    "example": "Let's move on. / She moved on with her life. / Move on from the past. / We should move on.",
+    "note": "表前进或继续。move on to the next topic（转向下一个话题）。表继续进行。"
+  },
+  {
+    "id": "basic-078",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 18,
+    "word": "keep up",
+    "phonetic": "[kiːp ʌp]",
+    "meaning": "phr. 保持；跟上",
+    "example": "Keep up the good work! / Can you keep up? / She keeps up with the news. / Keep up your strength.",
+    "note": "表保持或跟上。keep up with （跟上...）。强调跟上进度。"
+  },
+  {
+    "id": "basic-079",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 19,
+    "word": "put on",
+    "phonetic": "[pʊt ɑːn]",
+    "meaning": "phr. 穿上；穿戴",
+    "example": "Put on your shoes. / She put on makeup. / It's cold, put on a sweater.",
+    "note": "表穿衣。Put on your coat.（穿 上外套）。与take off相反。"
+  },
+  {
+    "id": "basic-080",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词搭配",
+    "indexInDay": 20,
+    "word": "take off",
+    "phonetic": "[teɪk ɔːf]",
+    "meaning": "phr. 脱掉；起飞",
+    "example": "Take off your hat. / The plane will take off soon. / She took off her glasses.",
+    "note": "表脱衣或飞机起飞。Take off your shoes.（脱鞋）。与put on相反。"
+  },
+  {
+    "id": "basic-081",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 1,
+    "word": "be able to",
+    "phonetic": "[bi ˈeɪbəl tu]",
+    "meaning": "phr. 能够；可以做到",
+    "example": "Are you able to help? / She is able to swim. / They were able to finish.",
+    "note": "表示能力。I am able to do it. （我能做到）。与can类似，但 更正式。"
+  },
+  {
+    "id": "basic-082",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 2,
+    "word": "have to",
+    "phonetic": "[hæv tu]",
+    "meaning": "phr. 必须；不得不",
+    "example": "You have to listen. / She has to work today. / We had to leave early.",
+    "note": "表必须。I have to go.（我必须 去）。与must类似。过去式：had to。"
+  },
+  {
+    "id": "basic-083",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 3,
+    "word": "used to",
+    "phonetic": "[ˈjuːst tu]",
+    "meaning": "phr. 过去常常；曾经",
+    "example": "I used to like sports. / She used to live here. / He used to smoke.",
+    "note": "表过去的习惯。I used to play here.（我曾经在这玩）。现在不 再这样做。"
+  },
+  {
+    "id": "basic-084",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 4,
+    "word": "would like",
+    "phonetic": "[wʊd laɪk]",
+    "meaning": "phr. 想要；希望",
+    "example": "Would you like coffee? / I would like to help. / She would like to go.",
+    "note": "表礼貌的愿望。I would like some tea.（我想要茶）。比 want更礼貌。"
+  },
+  {
+    "id": "basic-085",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 5,
+    "word": "agree with",
+    "phonetic": "[əˈɡriː wɪð]",
+    "meaning": "phr. 同意；赞成",
+    "example": "Do you agree with me? / She agrees with him. / I don't agree with that.",
+    "note": "表赞成某人的意见。I agree with you.（我同意你）。与某人 同意。"
+  },
+  {
+    "id": "basic-086",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 6,
+    "word": "be interested in",
+    "phonetic": "[bi ˈɪntrəstɪd ɪn]",
+    "meaning": "phr. 对...感兴趣",
+    "example": "Are you interested in sports? / She is interested in reading. / They are interested in music.",
+    "note": "表兴趣。I am interested in English.（我对英语感兴趣）。 很常见的表达。"
+  },
+  {
+    "id": "basic-087",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 7,
+    "word": "be made of",
+    "phonetic": "[bi meɪd əv]",
+    "meaning": "phr. 由...制成",
+    "example": "The ring is made of gold. / This jacket is made of cotton. / The house is made of stone.",
+    "note": "表材料。The table is made of wood.（桌子是木头做的）。表 材料组成。"
+  },
+  {
+    "id": "basic-088",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 8,
+    "word": "pay attention to",
+    "phonetic": "[peɪ əˈtenʃən tu]",
+    "meaning": "phr. 注意；关注",
+    "example": "Pay attention to the teacher. / She pays attention in class. / Don't pay attention to him.",
+    "note": "表注意。Pay attention to me! （注意我！）。要记住to。"
+  },
+  {
+    "id": "basic-089",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 9,
+    "word": "consist of",
+    "phonetic": "[kənˈsɪst əv]",
+    "meaning": "phr. 由...组成",
+    "example": "The group consists of students. / The class consists of 30 people. / This consists of two parts.",
+    "note": "表组成。The team consists of 11 players.（队由11名球员组 成）。正式用语。"
+  },
+  {
+    "id": "basic-090",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 10,
+    "word": "depend on",
+    "phonetic": "[dɪˈpend ɑːn]",
+    "meaning": "phr. 取决于；依靠",
+    "example": "It depends on the weather. / She depends on her mother. / Success depends on hard work.",
+    "note": "表取决于或依靠。It depends on you.（取决于你）。很常用 的搭配。"
+  },
+  {
+    "id": "basic-091",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 11,
+    "word": "lead to",
+    "phonetic": "[liːd tu]",
+    "meaning": "phr. 导致；通向",
+    "example": "Bad habits lead to failure. / This road leads to the park. / It led to big problems.",
+    "note": "表导致或引向。This leads to happiness.（这导致幸福）。常 见因果搭配。"
+  },
+  {
+    "id": "basic-092",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 12,
+    "word": "bring about",
+    "phonetic": "[brɪŋ əˈbaʊt]",
+    "meaning": "phr. 导致；造成；引起",
+    "example": "What brought about this change? / The war brought about suffering. / Changes brought about new problems.",
+    "note": "表导致。Technology brought about changes.（科技导致变 化）。比较正式。"
+  },
+  {
+    "id": "basic-093",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 13,
+    "word": "deal with",
+    "phonetic": "[diːl wɪð]",
+    "meaning": "phr. 处理；对付",
+    "example": "How do you deal with stress? / She deals with customers daily. / Deal with the problem.",
+    "note": "表处理。I will deal with it.（我 来处理）。表解决或应对。"
+  },
+  {
+    "id": "basic-094",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 14,
+    "word": "put up with",
+    "phonetic": "[pʊt ʌp wɪð]",
+    "meaning": "phr. 忍受；容忍",
+    "example": "Can you put up with the noise? / She puts up with a lot. / I won't put up with this.",
+    "note": "表忍受。I can't put up with this.（我忍不了这个）。表被迫 接受。"
+  },
+  {
+    "id": "basic-095",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 15,
+    "word": "carry out",
+    "phonetic": "[ˈkæri aʊt]",
+    "meaning": "phr. 实行；执行",
+    "example": "Carry out the task. / The experiment was carried out successfully. / They carried out their duties.",
+    "note": "表执行。They carried out the plan.（他们执行了计划）。表完 成或执行。"
+  },
+  {
+    "id": "basic-096",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 16,
+    "word": "bring in",
+    "phonetic": "[brɪŋ ɪn]",
+    "meaning": "phr. 引进；带来",
+    "example": "Bring in fresh air. / The company brings in new technology. / She brings in good luck.",
+    "note": "表带来或引进。This brings in new ideas.（这带来新想法）。 表引入或使用。"
+  },
+  {
+    "id": "basic-097",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 17,
+    "word": "break down",
+    "phonetic": "[breɪk daʊn]",
+    "meaning": "phr. 分解；崩溃；出故障",
+    "example": "The car broke down. / He broke down in tears. / Break down the barriers. / The system broke down.",
+    "note": "多个意思。Car broke down （车坏了）/ break down the problem（分解问题）。"
+  },
+  {
+    "id": "basic-098",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 18,
+    "word": "set up",
+    "phonetic": "[set ʌp]",
+    "meaning": "phr. 建立；设置；准备",
+    "example": "Set up the meeting. / She set up her own business. / We set up camp. / Set up the equipment.",
+    "note": "表建立。They set up a school. （他们建立了学校）。表建立或 安装。"
+  },
+  {
+    "id": "basic-099",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 19,
+    "word": "pick up",
+    "phonetic": "[pɪk ʌp]",
+    "meaning": "phr. 拿起；接...去；学到",
+    "example": "Pick up the phone. / I'll pick you up at 5. / She picked up some new skills. / Pick up the pace.",
+    "note": "多个意思。pick up a book（拿 起书）/ pick up speed（加 速）。"
+  },
+  {
+    "id": "basic-100",
+    "source": "basic",
+    "sourceLabel": "基础版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "综合短语总结",
+    "indexInDay": 20,
+    "word": "sum up",
+    "phonetic": "[sʌm ʌp]",
+    "meaning": "phr. 总结；概括",
+    "example": "Sum up the main points. / To sum up the discussion. / She summed up the lesson. / In short, to sum up.",
+    "note": "表总结。To sum up, we have learned a lot.（总之，我们学了 很多）。表概括。"
+  },
+  {
+    "id": "fusion-001",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 1,
+    "word": "discussed",
+    "phonetic": "[dɪˈskʌst]",
+    "meaning": "v. 讨论；商量",
+    "example": "We discussed the plan.",
+    "note": "★来自依依的练习题 | 同根词：discussion"
+  },
+  {
+    "id": "fusion-002",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 2,
+    "word": "heard",
+    "phonetic": "[hɜːrd]",
+    "meaning": "v. 听到；听说",
+    "example": "I heard the news.",
+    "note": "★依依做题遇到 | 过去 式：hear的过去式"
+  },
+  {
+    "id": "fusion-003",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 3,
+    "word": "modern",
+    "phonetic": "[ˈmɑːdərn]",
+    "meaning": "adj. 现代的；新式的",
+    "example": "Modern technology is advanced.",
+    "note": "★依依的题目词 | 反义词：ancient"
+  },
+  {
+    "id": "fusion-004",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 4,
+    "word": "methods",
+    "phonetic": "[ˈmeθədz]",
+    "meaning": "n. 方法；方式(复数)",
+    "example": "There are different methods.",
+    "note": "★依依做题见过 | 单 数：method"
+  },
+  {
+    "id": "fusion-005",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 5,
+    "word": "answered",
+    "phonetic": "[ˈænsərd]",
+    "meaning": "v. 回答；答复",
+    "example": "She answered the question.",
+    "note": "★依依的选择题 | 同根词：answer, answer"
+  },
+  {
+    "id": "fusion-006",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 6,
+    "word": "cause",
+    "phonetic": "[kɔːz]",
+    "meaning": "v./n. 引起；原因",
+    "example": "What caused the accident?",
+    "note": "★依依标注过 | 高频词，重要搭配：cause trouble"
+  },
+  {
+    "id": "fusion-007",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 7,
+    "word": "advised",
+    "phonetic": "[ədˈvaɪzd]",
+    "meaning": "v. 劝告；建议",
+    "example": "I advised him to study.",
+    "note": "★依依做题遇到 | 同根词：advice, advise"
+  },
+  {
+    "id": "fusion-008",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 8,
+    "word": "every",
+    "phonetic": "[ˈevri]",
+    "meaning": "adj. 每一个；每个的",
+    "example": "Every day is important.",
+    "note": "★依依的题目词 | 最高 频词，必背"
+  },
+  {
+    "id": "fusion-009",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 9,
+    "word": "people",
+    "phonetic": "[ˈpiːpəl]",
+    "meaning": "n. 人；人民",
+    "example": "Many people like it.",
+    "note": "★依依做题常见 | 最常 见词，无复数变化"
+  },
+  {
+    "id": "fusion-010",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 10,
+    "word": "said",
+    "phonetic": "[sed]",
+    "meaning": "v. 说(say的过去式)",
+    "example": "He said goodbye.",
+    "note": "★依依的真实词汇 | say→said→said"
+  },
+  {
+    "id": "fusion-011",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 11,
+    "word": "could",
+    "phonetic": "[kʊd]",
+    "meaning": "aux.v. 能；可以(过去式)",
+    "example": "I could swim.",
+    "note": "★依依需要掌握 | can 的过去式"
+  },
+  {
+    "id": "fusion-012",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 12,
+    "word": "would",
+    "phonetic": "[wʊd]",
+    "meaning": "aux.v. 将；会",
+    "example": "I would help you.",
+    "note": "★依依做题见过 | will 的过去式；虚拟语气"
+  },
+  {
+    "id": "fusion-013",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 13,
+    "word": "have",
+    "phonetic": "[hæv]",
+    "meaning": "v. 有；拥有",
+    "example": "I have a pen.",
+    "note": "★最高频词 | 变形： has, had, having"
+  },
+  {
+    "id": "fusion-014",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 14,
+    "word": "been",
+    "phonetic": "[bɪn]",
+    "meaning": "v. be的过去分词",
+    "example": "I have been here.",
+    "note": "★依依常见 |"
+  },
+  {
+    "id": "fusion-015",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 15,
+    "word": "more",
+    "phonetic": "[mɔːr]",
+    "meaning": "adj./adv. 更多；更",
+    "example": "I want more.",
+    "note": "★最高频词 | 比较级； 可作形容词和副词"
+  },
+  {
+    "id": "fusion-016",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 16,
+    "word": "year",
+    "phonetic": "[jɪr]",
+    "meaning": "n. 年；一年",
+    "example": "This year is 2026.",
+    "note": "★依依做题常见 | 常用 搭配：last year, next year"
+  },
+  {
+    "id": "fusion-017",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 17,
+    "word": "seldom",
+    "phonetic": "[ˈseldəm]",
+    "meaning": "adv. 很少；难得",
+    "example": "She seldom complains.",
+    "note": "★依依的练习题词 | 频 率副词"
+  },
+  {
+    "id": "fusion-018",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 18,
+    "word": "nature",
+    "phonetic": "[ˈneɪtʃər]",
+    "meaning": "n. 自然；本质",
+    "example": "The nature of the problem...",
+    "note": "★依依做题遇到 | 常用 搭配：by nature"
+  },
+  {
+    "id": "fusion-019",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 19,
+    "word": "handsome",
+    "phonetic": "[ˈhændsəm]",
+    "meaning": "adj. 英俊的；漂亮的",
+    "example": "He is a handsome boy.",
+    "note": "★依依的词汇 | 常形容 男性"
+  },
+  {
+    "id": "fusion-020",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 1,
+    "date": "7月8日",
+    "dayTitle": "依依的练习题核心词汇",
+    "indexInDay": 20,
+    "word": "day",
+    "phonetic": "[deɪ]",
+    "meaning": "n. 天；日子",
+    "example": "Every day is new.",
+    "note": "★最高频词 | 基础词， 必背"
+  },
+  {
+    "id": "fusion-021",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 1,
+    "word": "communicate",
+    "phonetic": "[kəˈmjuːnɪkeɪt]",
+    "meaning": "v. 交流；沟通",
+    "example": "We communicate daily.",
+    "note": "同类词：discussed, talked, said"
+  },
+  {
+    "id": "fusion-022",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 2,
+    "word": "explain",
+    "phonetic": "[ɪkˈspleɪn]",
+    "meaning": "v. 解释；说明",
+    "example": "Please explain it.",
+    "note": "同类词：discussed, said | 名词： explanation"
+  },
+  {
+    "id": "fusion-023",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 3,
+    "word": "mention",
+    "phonetic": "[ˈmenʃən]",
+    "meaning": "v. 提到；说起",
+    "example": "She mentioned it.",
+    "note": "同类词：discussed, said | 常与 'about' 搭配"
+  },
+  {
+    "id": "fusion-024",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 4,
+    "word": "suggest",
+    "phonetic": "[səˈdʒest]",
+    "meaning": "v. 建议；暗示",
+    "example": "I suggest we go.",
+    "note": "同类词：advised | 名词：suggestion"
+  },
+  {
+    "id": "fusion-025",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 5,
+    "word": "understand",
+    "phonetic": "[ˌʌndərˈstænd]",
+    "meaning": "v. 理解；明白",
+    "example": "Do you understand?",
+    "note": "重要基础词 | 过去 式：understood"
+  },
+  {
+    "id": "fusion-026",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 6,
+    "word": "remember",
+    "phonetic": "[rɪˈmembər]",
+    "meaning": "v. 记得；想起",
+    "example": "I remember you.",
+    "note": "高频词 | 反义词： forget"
+  },
+  {
+    "id": "fusion-027",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 7,
+    "word": "believe",
+    "phonetic": "[bɪˈliːv]",
+    "meaning": "v. 相信；认为",
+    "example": "I believe you.",
+    "note": "重要词汇 | 名词： belief"
+  },
+  {
+    "id": "fusion-028",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 8,
+    "word": "notice",
+    "phonetic": "[ˈnoʊtɪs]",
+    "meaning": "v. 注意；发现",
+    "example": "Did you notice?",
+    "note": "常见词 | 名词也是 notice"
+  },
+  {
+    "id": "fusion-029",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 9,
+    "word": "realize",
+    "phonetic": "[ˈriːəlaɪz]",
+    "meaning": "v. 意识到；实现",
+    "example": "I realized it.",
+    "note": "重要词汇 | 英式： realise"
+  },
+  {
+    "id": "fusion-030",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 10,
+    "word": "consider",
+    "phonetic": "[kənˈsɪdər]",
+    "meaning": "v. 考虑；认为",
+    "example": "Consider this.",
+    "note": "常见词 | 名词： consideration"
+  },
+  {
+    "id": "fusion-031",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 11,
+    "word": "develop",
+    "phonetic": "[dɪˈveləp]",
+    "meaning": "v. 发展；开发",
+    "example": "Technology develops fast.",
+    "note": "重要词 | 名词： development"
+  },
+  {
+    "id": "fusion-032",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 12,
+    "word": "improve",
+    "phonetic": "[ɪmˈpruːv]",
+    "meaning": "v. 改善；改进",
+    "example": "Let's improve it.",
+    "note": "常见词 | 名词： improvement"
+  },
+  {
+    "id": "fusion-033",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 13,
+    "word": "increase",
+    "phonetic": "[ɪnˈkriːs]",
+    "meaning": "v. 增加；增长",
+    "example": "Sales increased.",
+    "note": "常见词 | 反义词： decrease"
+  },
+  {
+    "id": "fusion-034",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 14,
+    "word": "change",
+    "phonetic": "[tʃeɪndʒ]",
+    "meaning": "v./n. 改变；变化",
+    "example": "Things change.",
+    "note": "最高频词 | 可作动词和名词"
+  },
+  {
+    "id": "fusion-035",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 15,
+    "word": "move",
+    "phonetic": "[muːv]",
+    "meaning": "v. 移动；搬家",
+    "example": "Don't move!",
+    "note": "高频词 | 多个意思"
+  },
+  {
+    "id": "fusion-036",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 16,
+    "word": "happen",
+    "phonetic": "[ˈhæpən]",
+    "meaning": "v. 发生；碰巧",
+    "example": "What happened?",
+    "note": "常见词 | 搭配： happen to"
+  },
+  {
+    "id": "fusion-037",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 17,
+    "word": "appear",
+    "phonetic": "[əˈpɪr]",
+    "meaning": "v. 出现；显得",
+    "example": "She appeared happy.",
+    "note": "常见词 | 反义词： disappear"
+  },
+  {
+    "id": "fusion-038",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 18,
+    "word": "continue",
+    "phonetic": "[kənˈtɪnjuː]",
+    "meaning": "v. 继续；延续",
+    "example": "Please continue.",
+    "note": "重要词 | 名词： continuation"
+  },
+  {
+    "id": "fusion-039",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 19,
+    "word": "become",
+    "phonetic": "[bɪˈkʌm]",
+    "meaning": "v. 变成；成为",
+    "example": "He became a doctor.",
+    "note": "最常见词 | 意为变 化、转变"
+  },
+  {
+    "id": "fusion-040",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 2,
+    "date": "7月9日",
+    "dayTitle": "相关高频词 + 复习第1天",
+    "indexInDay": 20,
+    "word": "need",
+    "phonetic": "[niːd]",
+    "meaning": "v./n. 需要；必需",
+    "example": "I need help.",
+    "note": "最高频词 | 可作动词和名词"
+  },
+  {
+    "id": "fusion-041",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 1,
+    "word": "support",
+    "phonetic": "[səˈpɔːrt]",
+    "meaning": "v./n. 支持；支撑",
+    "example": "I support you.",
+    "note": "常见词 | 名词/动词两用"
+  },
+  {
+    "id": "fusion-042",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 2,
+    "word": "provide",
+    "phonetic": "[prəˈvaɪd]",
+    "meaning": "v. 提供；供应",
+    "example": "We provide service.",
+    "note": "重要词 | 搭配： provide...with/for"
+  },
+  {
+    "id": "fusion-043",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 3,
+    "word": "require",
+    "phonetic": "[rɪˈkwaɪr]",
+    "meaning": "v. 需要；要求",
+    "example": "This requires care.",
+    "note": "正式用语 | 名词： requirement"
+  },
+  {
+    "id": "fusion-044",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 4,
+    "word": "produce",
+    "phonetic": "[prəˈdjuːs]",
+    "meaning": "v. 生产；产生",
+    "example": "Factories produce goods.",
+    "note": "重要词 | 名词： product"
+  },
+  {
+    "id": "fusion-045",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 5,
+    "word": "create",
+    "phonetic": "[kriˈeɪt]",
+    "meaning": "v. 创造；创建",
+    "example": "Artists create art.",
+    "note": "常见词 | 名词： creation"
+  },
+  {
+    "id": "fusion-046",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 6,
+    "word": "encourage",
+    "phonetic": "[ɪnˈkɜːrɪdʒ]",
+    "meaning": "v. 鼓励；促进",
+    "example": "Teachers encourage students.",
+    "note": "常见词 | 反义词： discourage"
+  },
+  {
+    "id": "fusion-047",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 7,
+    "word": "prevent",
+    "phonetic": "[prɪˈvent]",
+    "meaning": "v. 阻止；防止",
+    "example": "Prevent accidents.",
+    "note": "重要词 | 搭配： prevent...from"
+  },
+  {
+    "id": "fusion-048",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 8,
+    "word": "protect",
+    "phonetic": "[prəˈtekt]",
+    "meaning": "v. 保护；防护",
+    "example": "Protect the environment.",
+    "note": "常见词 | 名词： protection"
+  },
+  {
+    "id": "fusion-049",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 9,
+    "word": "depend",
+    "phonetic": "[dɪˈpend]",
+    "meaning": "v. 依靠；取决于",
+    "example": "It depends.",
+    "note": "常见词 | 搭配： depend on/upon"
+  },
+  {
+    "id": "fusion-050",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 10,
+    "word": "attempt",
+    "phonetic": "[əˈtempt]",
+    "meaning": "v./n. 尝试；企图",
+    "example": "I attempted it.",
+    "note": "正式用语 | 名词/动词 两用"
+  },
+  {
+    "id": "fusion-051",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 11,
+    "word": "decide",
+    "phonetic": "[dɪˈsaɪd]",
+    "meaning": "v. 决定；裁定",
+    "example": "Have you decided?",
+    "note": "常见词 | 名词： decision"
+  },
+  {
+    "id": "fusion-052",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 12,
+    "word": "prove",
+    "phonetic": "[pruːv]",
+    "meaning": "v. 证明；验证",
+    "example": "This proves it.",
+    "note": "常见词 | 过去式： proved/proven"
+  },
+  {
+    "id": "fusion-053",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 13,
+    "word": "admit",
+    "phonetic": "[ədˈmɪt]",
+    "meaning": "v. 承认；允许进入",
+    "example": "I admit it.",
+    "note": "常见词 | 多义词"
+  },
+  {
+    "id": "fusion-054",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 14,
+    "word": "accept",
+    "phonetic": "[əkˈsept]",
+    "meaning": "v. 接受；同意",
+    "example": "Please accept it.",
+    "note": "高频词 | 反义词： reject, refuse"
+  },
+  {
+    "id": "fusion-055",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 15,
+    "word": "refuse",
+    "phonetic": "[rɪˈfjuːz]",
+    "meaning": "v. 拒绝；不愿意",
+    "example": "I refuse.",
+    "note": "常见词 | 反义词： accept"
+  },
+  {
+    "id": "fusion-056",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 16,
+    "word": "prepare",
+    "phonetic": "[prɪˈper]",
+    "meaning": "v. 准备；筹备",
+    "example": "Prepare for the test.",
+    "note": "常见词 | 名词： preparation"
+  },
+  {
+    "id": "fusion-057",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 17,
+    "word": "arrange",
+    "phonetic": "[əˈreɪndʒ]",
+    "meaning": "v. 安排；布置",
+    "example": "I arranged it.",
+    "note": "常见词 | 名词： arrangement"
+  },
+  {
+    "id": "fusion-058",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 18,
+    "word": "manage",
+    "phonetic": "[ˈmænɪdʒ]",
+    "meaning": "v. 管理；处理",
+    "example": "Can you manage?",
+    "note": "常见词 | 名词： management"
+  },
+  {
+    "id": "fusion-059",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 19,
+    "word": "maintain",
+    "phonetic": "[meɪnˈteɪn]",
+    "meaning": "v. 维持；保持；维修",
+    "example": "Maintain discipline.",
+    "note": "正式用语 | 名词： maintenance"
+  },
+  {
+    "id": "fusion-060",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 3,
+    "date": "7月10日",
+    "dayTitle": "递进词汇 + 复习前两天",
+    "indexInDay": 20,
+    "word": "achieve",
+    "phonetic": "[əˈtʃiːv]",
+    "meaning": "v. 实现；达到；成就",
+    "example": "Achieve your goals.",
+    "note": "常见词 | 名词： achievement"
+  },
+  {
+    "id": "fusion-061",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 1,
+    "word": "spend",
+    "phonetic": "[spend]",
+    "meaning": "v. 花费(时间/金钱)",
+    "example": "Spend time wisely.",
+    "note": "高频词 | 过去式： spent"
+  },
+  {
+    "id": "fusion-062",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 2,
+    "word": "enjoy",
+    "phonetic": "[ɪnˈdʒɔɪ]",
+    "meaning": "v. 享受；喜欢",
+    "example": "Enjoy your meal.",
+    "note": "常见词 | 搭配： enjoy doing"
+  },
+  {
+    "id": "fusion-063",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 3,
+    "word": "suffer",
+    "phonetic": "[ˈsʌfər]",
+    "meaning": "v. 忍受；遭受；患",
+    "example": "He suffered pain.",
+    "note": "常见词 | 名词： suffering"
+  },
+  {
+    "id": "fusion-064",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 4,
+    "word": "survive",
+    "phonetic": "[sərˈvaɪv]",
+    "meaning": "v. 幸存；活下去",
+    "example": "He survived.",
+    "note": "常见词 | 名词： survival"
+  },
+  {
+    "id": "fusion-065",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 5,
+    "word": "succeed",
+    "phonetic": "[səkˈsiːd]",
+    "meaning": "v. 成功；继任",
+    "example": "She succeeded.",
+    "note": "常见词 | 反义词：fail"
+  },
+  {
+    "id": "fusion-066",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 6,
+    "word": "compete",
+    "phonetic": "[kəmˈpiːt]",
+    "meaning": "v. 竞争；比赛",
+    "example": "Compete fairly.",
+    "note": "常见词 | 名词： competition, competitor"
+  },
+  {
+    "id": "fusion-067",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 7,
+    "word": "cooperate",
+    "phonetic": "[koʊˈɑːpəreɪt]",
+    "meaning": "v. 合作；配合",
+    "example": "Let's cooperate.",
+    "note": "正式用语 | 名词： cooperation"
+  },
+  {
+    "id": "fusion-068",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 8,
+    "word": "respect",
+    "phonetic": "[rɪˈspekt]",
+    "meaning": "v./n. 尊重；敬重",
+    "example": "Respect others.",
+    "note": "常见词 | 名词/动词两用"
+  },
+  {
+    "id": "fusion-069",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 9,
+    "word": "concern",
+    "phonetic": "[kənˈsɜːrn]",
+    "meaning": "v./n. 关心；涉及； 关注",
+    "example": "I'm concerned.",
+    "note": "常见词 | 多义词"
+  },
+  {
+    "id": "fusion-070",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 10,
+    "word": "interest",
+    "phonetic": "[ˈɪntrəst]",
+    "meaning": "v./n. 使感兴趣；利 息",
+    "example": "That interests me.",
+    "note": "高频词 | 名词/动词两用"
+  },
+  {
+    "id": "fusion-071",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 11,
+    "word": "attract",
+    "phonetic": "[əˈtrækt]",
+    "meaning": "v. 吸引；引起",
+    "example": "Colors attract attention.",
+    "note": "常见词 | 名词： attraction"
+  },
+  {
+    "id": "fusion-072",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 12,
+    "word": "affect",
+    "phonetic": "[əˈfekt]",
+    "meaning": "v. 影响；感动",
+    "example": "It affects us.",
+    "note": "常见词 | 易与effect 混淆"
+  },
+  {
+    "id": "fusion-073",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 13,
+    "word": "influence",
+    "phonetic": "[ˈɪnfluəns]",
+    "meaning": "v./n. 影响；势力",
+    "example": "Don't influence him.",
+    "note": "常见词 | 名词/动词两用"
+  },
+  {
+    "id": "fusion-074",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 14,
+    "word": "contribute",
+    "phonetic": "[kənˈtrɪbjuːt]",
+    "meaning": "v. 贡献；捐献；促成",
+    "example": "Contribute ideas.",
+    "note": "正式用语 | 搭配： contribute to"
+  },
+  {
+    "id": "fusion-075",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 15,
+    "word": "discover",
+    "phonetic": "[dɪˈskʌvər]",
+    "meaning": "v. 发现；发觉",
+    "example": "Discover something new.",
+    "note": "常见词 | 名词： discovery"
+  },
+  {
+    "id": "fusion-076",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 16,
+    "word": "explore",
+    "phonetic": "[ɪkˈsplɔːr]",
+    "meaning": "v. 探索；勘探",
+    "example": "Explore the world.",
+    "note": "常见词 | 名词： exploration"
+  },
+  {
+    "id": "fusion-077",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 17,
+    "word": "investigate",
+    "phonetic": "[ɪnˈvestɪɡeɪt]",
+    "meaning": "v. 调查；研究",
+    "example": "Investigate the case.",
+    "note": "正式用语 | 名词： investigation"
+  },
+  {
+    "id": "fusion-078",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 18,
+    "word": "analyze",
+    "phonetic": "[ˈænəlaɪz]",
+    "meaning": "v. 分析；剖析",
+    "example": "Analyze the data.",
+    "note": "常见词 | 英式： analyse | 名词： analysis"
+  },
+  {
+    "id": "fusion-079",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 19,
+    "word": "organize",
+    "phonetic": "[ˈɔːrɡənaɪz]",
+    "meaning": "v. 组织；整理",
+    "example": "Organize the event.",
+    "note": "常见词 | 英式： organise | 名词： organization"
+  },
+  {
+    "id": "fusion-080",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 4,
+    "date": "7月11日",
+    "dayTitle": "高频动词 + 复习前三天",
+    "indexInDay": 20,
+    "word": "control",
+    "phonetic": "[kənˈtroʊl]",
+    "meaning": "v./n. 控制；掌控",
+    "example": "Control yourself.",
+    "note": "高频词 | 名词/动词两用"
+  },
+  {
+    "id": "fusion-081",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 1,
+    "word": "able",
+    "phonetic": "[ˈeɪbəl]",
+    "meaning": "adj. 能干的；有能力 的",
+    "example": "She is able.",
+    "note": "基础词 | 同根词： ability, enable"
+  },
+  {
+    "id": "fusion-082",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 2,
+    "word": "important",
+    "phonetic": "[ɪmˈpɔːrtənt]",
+    "meaning": "adj. 重要的；重大的",
+    "example": "This is important.",
+    "note": "最高频词 | 名词： importance"
+  },
+  {
+    "id": "fusion-083",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 3,
+    "word": "different",
+    "phonetic": "[ˈdɪfərənt]",
+    "meaning": "adj. 不同的；各异的",
+    "example": "They are different.",
+    "note": "高频词 | 名词： difference"
+  },
+  {
+    "id": "fusion-084",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 4,
+    "word": "similar",
+    "phonetic": "[ˈsɪmɪlər]",
+    "meaning": "adj. 相似的；类似的",
+    "example": "Very similar.",
+    "note": "常见词 | 反义词： different"
+  },
+  {
+    "id": "fusion-085",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 5,
+    "word": "difficult",
+    "phonetic": "[ˈdɪfɪkəlt]",
+    "meaning": "adj. 困难的；艰难的",
+    "example": "This is difficult.",
+    "note": "高频词 | 名词： difficulty"
+  },
+  {
+    "id": "fusion-086",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 6,
+    "word": "easy",
+    "phonetic": "[ˈiːzi]",
+    "meaning": "adj. 容易的；简单的",
+    "example": "That's easy.",
+    "note": "最常见词 | 反义词： difficult"
+  },
+  {
+    "id": "fusion-087",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 7,
+    "word": "clear",
+    "phonetic": "[klɪr]",
+    "meaning": "adj. 清晰的；明确的",
+    "example": "That's clear.",
+    "note": "高频词 | 多个意思"
+  },
+  {
+    "id": "fusion-088",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 8,
+    "word": "obvious",
+    "phonetic": "[ˈɑːbviəs]",
+    "meaning": "adj. 明显的；显然的",
+    "example": "It's obvious.",
+    "note": "常见词 | adv： obviously"
+  },
+  {
+    "id": "fusion-089",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 9,
+    "word": "sure",
+    "phonetic": "[ʃʊr]",
+    "meaning": "adj. 确定的；肯定的",
+    "example": "I'm sure.",
+    "note": "高频词 | 搭配：be sure of/that"
+  },
+  {
+    "id": "fusion-090",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 10,
+    "word": "certain",
+    "phonetic": "[ˈsɜːrtn]",
+    "meaning": "adj. 肯定的；某个的",
+    "example": "A certain person.",
+    "note": "常见词 | 与sure相似"
+  },
+  {
+    "id": "fusion-091",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 11,
+    "word": "possible",
+    "phonetic": "[ˈpɑːsəbəl]",
+    "meaning": "adj. 可能的；可能发生的",
+    "example": "That's possible.",
+    "note": "高频词 | 反义词： impossible"
+  },
+  {
+    "id": "fusion-092",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 12,
+    "word": "likely",
+    "phonetic": "[ˈlaɪkli]",
+    "meaning": "adj. 可能的；有希望 的",
+    "example": "Very likely.",
+    "note": "常见词 | likely用作 形容词或副词"
+  },
+  {
+    "id": "fusion-093",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 13,
+    "word": "necessary",
+    "phonetic": "[ˈnesəseri]",
+    "meaning": "adj. 必要的；必需的",
+    "example": "It's necessary.",
+    "note": "常见词 | 反义词： unnecessary"
+  },
+  {
+    "id": "fusion-094",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 14,
+    "word": "useful",
+    "phonetic": "[ˈjuːsfəl]",
+    "meaning": "adj. 有用的；有帮助的",
+    "example": "This is useful.",
+    "note": "常见词 | 反义词： useless"
+  },
+  {
+    "id": "fusion-095",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 15,
+    "word": "full",
+    "phonetic": "[fʊl]",
+    "meaning": "adj. 满的；充满的",
+    "example": "The cup is full.",
+    "note": "高频词 | 反义词： empty"
+  },
+  {
+    "id": "fusion-096",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 16,
+    "word": "empty",
+    "phonetic": "[ˈempti]",
+    "meaning": "adj. 空的；空虚的",
+    "example": "It's empty.",
+    "note": "常见词 | 反义词：full"
+  },
+  {
+    "id": "fusion-097",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 17,
+    "word": "strong",
+    "phonetic": "[strɔːŋ]",
+    "meaning": "adj. 强的；强壮的",
+    "example": "He is strong.",
+    "note": "高频词 | 反义词： weak"
+  },
+  {
+    "id": "fusion-098",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 18,
+    "word": "weak",
+    "phonetic": "[wiːk]",
+    "meaning": "adj. 弱的；虚弱的",
+    "example": "He feels weak.",
+    "note": "常见词 | 反义词： strong"
+  },
+  {
+    "id": "fusion-099",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 19,
+    "word": "safe",
+    "phonetic": "[seɪf]",
+    "meaning": "adj. 安全的；无危险的",
+    "example": "This is safe.",
+    "note": "常见词 | 反义词： dangerous, unsafe"
+  },
+  {
+    "id": "fusion-100",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 5,
+    "date": "7月12日",
+    "dayTitle": "形容词和副词 + 复习前四天",
+    "indexInDay": 20,
+    "word": "dangerous",
+    "phonetic": "[ˈdeɪndʒərəs]",
+    "meaning": "adj. 危险的；有害的",
+    "example": "That's dangerous.",
+    "note": "常见词 | 反义词： safe"
+  },
+  {
+    "id": "fusion-101",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 1,
+    "word": "problem",
+    "phonetic": "[ˈprɑːbləm]",
+    "meaning": "n. 问题；难题",
+    "example": "Solve the problem.",
+    "note": "最高频词 | 常见于阅 读题"
+  },
+  {
+    "id": "fusion-102",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 2,
+    "word": "situation",
+    "phonetic": "[ˌsɪtʃuˈeɪʃən]",
+    "meaning": "n. 形势；局面；情况",
+    "example": "The situation is serious.",
+    "note": "常见词 | 可简化为 situation"
+  },
+  {
+    "id": "fusion-103",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 3,
+    "word": "condition",
+    "phonetic": "[kənˈdɪʃən]",
+    "meaning": "n. 条件；状况",
+    "example": "What are the conditions?",
+    "note": "常见词 | 搭配：in good condition"
+  },
+  {
+    "id": "fusion-104",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 4,
+    "word": "reason",
+    "phonetic": "[ˈriːzən]",
+    "meaning": "n. 理由；原因；思维",
+    "example": "What's the reason?",
+    "note": "高频词 | 搭配： reason for/why"
+  },
+  {
+    "id": "fusion-105",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 5,
+    "word": "purpose",
+    "phonetic": "[ˈpɜːrpəs]",
+    "meaning": "n. 目的；目标；用途",
+    "example": "What is the purpose?",
+    "note": "常见词 | 搭配：on purpose"
+  },
+  {
+    "id": "fusion-106",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 6,
+    "word": "meaning",
+    "phonetic": "[ˈmiːnɪŋ]",
+    "meaning": "n. 意思；含义；目的",
+    "example": "What's the meaning?",
+    "note": "常见词 | 同根词： mean"
+  },
+  {
+    "id": "fusion-107",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 7,
+    "word": "evidence",
+    "phonetic": "[ˈevɪdəns]",
+    "meaning": "n. 证据；迹象",
+    "example": "There is evidence.",
+    "note": "常见词 | 正式用语"
+  },
+  {
+    "id": "fusion-108",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 8,
+    "word": "example",
+    "phonetic": "[ɪɡˈzæmpəl]",
+    "meaning": "n. 例子；范例",
+    "example": "For example...",
+    "note": "最高频词 | 搭配：for example"
+  },
+  {
+    "id": "fusion-109",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 9,
+    "word": "result",
+    "phonetic": "[rɪˈzʌlt]",
+    "meaning": "n./v. 结果；导致",
+    "example": "The result is...",
+    "note": "高频词 | 搭配：as a result"
+  },
+  {
+    "id": "fusion-110",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 10,
+    "word": "effect",
+    "phonetic": "[ɪˈfekt]",
+    "meaning": "n. 效果；影响；结果",
+    "example": "The effect is great.",
+    "note": "常见词 | 易与affect 混淆"
+  },
+  {
+    "id": "fusion-111",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 11,
+    "word": "difference",
+    "phonetic": "[ˈdɪfərəns]",
+    "meaning": "n. 差异；不同；差别",
+    "example": "What's the difference?",
+    "note": "高频词 | 同根词： different"
+  },
+  {
+    "id": "fusion-112",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 12,
+    "word": "opinion",
+    "phonetic": "[əˈpɪnjən]",
+    "meaning": "n. 意见；观点；看法",
+    "example": "In my opinion...",
+    "note": "常见词 | 搭配：in one's opinion"
+  },
+  {
+    "id": "fusion-113",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 13,
+    "word": "view",
+    "phonetic": "[vjuː]",
+    "meaning": "n./v. 看法；景色； 观看",
+    "example": "In this view...",
+    "note": "高频词 | 多义词"
+  },
+  {
+    "id": "fusion-114",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 14,
+    "word": "idea",
+    "phonetic": "[aɪˈdiːə]",
+    "meaning": "n. 主意；想法；概念",
+    "example": "I have an idea.",
+    "note": "最高频词 | 同根词： ideal, idealist"
+  },
+  {
+    "id": "fusion-115",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 15,
+    "word": "theory",
+    "phonetic": "[ˈθɪəri]",
+    "meaning": "n. 理论；学说",
+    "example": "Einstein's theory.",
+    "note": "常见词 | 正式用语"
+  },
+  {
+    "id": "fusion-116",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 16,
+    "word": "research",
+    "phonetic": "[rɪˈsɜːrtʃ]",
+    "meaning": "n./v. 研究；调查",
+    "example": "Do some research.",
+    "note": "常见词 | 名词/动词两用"
+  },
+  {
+    "id": "fusion-117",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 17,
+    "word": "study",
+    "phonetic": "[ˈstʌdi]",
+    "meaning": "n./v. 学习；研究； 书房",
+    "example": "Study hard.",
+    "note": "最高频词 | 名词/动词 两用"
+  },
+  {
+    "id": "fusion-118",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 18,
+    "word": "knowledge",
+    "phonetic": "[ˈnɑːlɪdʒ]",
+    "meaning": "n. 知识；学问；了解",
+    "example": "Knowledge is power.",
+    "note": "高频词 | 搭配： knowledge of/about"
+  },
+  {
+    "id": "fusion-119",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 19,
+    "word": "experience",
+    "phonetic": "[ɪkˈspɪriəns]",
+    "meaning": "n./v. 经验；经历",
+    "example": "Life experience.",
+    "note": "高频词 | 名词/动词两用"
+  },
+  {
+    "id": "fusion-120",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 6,
+    "date": "7月13日",
+    "dayTitle": "名词和常用词 + 全周复习",
+    "indexInDay": 20,
+    "word": "skill",
+    "phonetic": "[skɪl]",
+    "meaning": "n. 技能；技巧；手艺",
+    "example": "Learn a skill.",
+    "note": "常见词 | 搭配：skill in/at"
+  },
+  {
+    "id": "fusion-121",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 1,
+    "word": "finally",
+    "phonetic": "[ˈfaɪnəli]",
+    "meaning": "adv. 最后；终于；最终",
+    "example": "Finally, I finished.",
+    "note": "高频副词 | 同根词： final"
+  },
+  {
+    "id": "fusion-122",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 2,
+    "word": "however",
+    "phonetic": "[haʊˈevər]",
+    "meaning": "adv./conj. 然而；但是",
+    "example": "However, that's not true.",
+    "note": "常见连接词 | 作为转折词"
+  },
+  {
+    "id": "fusion-123",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 3,
+    "word": "instead",
+    "phonetic": "[ɪnˈsted]",
+    "meaning": "adv. 代替；反而",
+    "example": "Instead, try this.",
+    "note": "常见副词 | 搭配： instead of"
+  },
+  {
+    "id": "fusion-124",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 4,
+    "word": "meanwhile",
+    "phonetic": "[ˈminwaɪl]",
+    "meaning": "adv./n. 同时；期间",
+    "example": "Meanwhile, she waited.",
+    "note": "常见词 | 用于叙述"
+  },
+  {
+    "id": "fusion-125",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 5,
+    "word": "therefore",
+    "phonetic": "[ˈðerfɔːr]",
+    "meaning": "adv. 因此；所以",
+    "example": "Therefore, we agreed.",
+    "note": "正式副词 | 用于总结"
+  },
+  {
+    "id": "fusion-126",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 6,
+    "word": "otherwise",
+    "phonetic": "[ˈʌðərwaɪz]",
+    "meaning": "adv. 否则；否则的话",
+    "example": "Hurry, otherwise late.",
+    "note": "常见副词 | 常作结果"
+  },
+  {
+    "id": "fusion-127",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 7,
+    "word": "actually",
+    "phonetic": "[ˈæktʃuəli]",
+    "meaning": "adv. 实际上；其实",
+    "example": "Actually, I agree.",
+    "note": "高频副词 | 常用于修正或澄清"
+  },
+  {
+    "id": "fusion-128",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 8,
+    "word": "especially",
+    "phonetic": "[ɪˈspeʃəli]",
+    "meaning": "adv. 特别是；尤其",
+    "example": "Especially on Sundays.",
+    "note": "常见副词 | 同根词： special"
+  },
+  {
+    "id": "fusion-129",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 9,
+    "word": "certainly",
+    "phonetic": "[ˈsɜːrtnli]",
+    "meaning": "adv. 当然；肯定",
+    "example": "Certainly, I will.",
+    "note": "常见副词 | 同根词： certain"
+  },
+  {
+    "id": "fusion-130",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 10,
+    "word": "probably",
+    "phonetic": "[ˈprɑːbəbli]",
+    "meaning": "adv. 可能；也许",
+    "example": "Probably not.",
+    "note": "常见副词 | 表不确定"
+  },
+  {
+    "id": "fusion-131",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 11,
+    "word": "usually",
+    "phonetic": "[ˈjuːʒuəli]",
+    "meaning": "adv. 通常；往常",
+    "example": "Usually, I wake early.",
+    "note": "高频副词 | 同根词： usual"
+  },
+  {
+    "id": "fusion-132",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 12,
+    "word": "already",
+    "phonetic": "[ɔːlˈredi]",
+    "meaning": "adv. 已经；早已",
+    "example": "Already finished.",
+    "note": "高频副词 | 常用于完成时"
+  },
+  {
+    "id": "fusion-133",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 13,
+    "word": "still",
+    "phonetic": "[stɪl]",
+    "meaning": "adv. 仍然；还是；然 而",
+    "example": "Still waiting.",
+    "note": "最高频副词 | 多个意 思"
+  },
+  {
+    "id": "fusion-134",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 14,
+    "word": "just",
+    "phonetic": "[dʒʌst]",
+    "meaning": "adv. 刚好；只是；正 好",
+    "example": "Just now.",
+    "note": "最高频副词 | 多个意 思"
+  },
+  {
+    "id": "fusion-135",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 15,
+    "word": "soon",
+    "phonetic": "[suːn]",
+    "meaning": "adv. 很快；不久；马上",
+    "example": "See you soon.",
+    "note": "高频词 | 搭配：soon after"
+  },
+  {
+    "id": "fusion-136",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 16,
+    "word": "alone",
+    "phonetic": "[əˈloʊn]",
+    "meaning": "adj./adv. 独自；孤独 的",
+    "example": "I'm alone.",
+    "note": "常见词 | adj 和 adv 都是 alone"
+  },
+  {
+    "id": "fusion-137",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 17,
+    "word": "together",
+    "phonetic": "[təˈɡeðər]",
+    "meaning": "adv. 一起；共同；同时",
+    "example": "Come together.",
+    "note": "高频词 | 反义词： apart"
+  },
+  {
+    "id": "fusion-138",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 18,
+    "word": "somehow",
+    "phonetic": "[ˈsʌmhaʊ]",
+    "meaning": "adv. 不知怎样；以某种方式",
+    "example": "Somehow, I knew.",
+    "note": "常见副词"
+  },
+  {
+    "id": "fusion-139",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 19,
+    "word": "anyway",
+    "phonetic": "[ˈeniweɪ]",
+    "meaning": "adv. 无论如何；反正",
+    "example": "Anyway, let's go.",
+    "note": "常见副词 | 同义词： anyhow"
+  },
+  {
+    "id": "fusion-140",
+    "source": "fusion",
+    "sourceLabel": "融合版",
+    "day": 7,
+    "date": "7月14日",
+    "dayTitle": "综合复习 + 全周梳理",
+    "indexInDay": 20,
+    "word": "constantly",
+    "phonetic": "[ˈkɑːnstəntli]",
+    "meaning": "adv. 不断地；经常地",
+    "example": "Constantly improving.",
+    "note": "正式副词 | 同根词： constant"
+  }
+];
+
+
+const STORAGE_KEY = "yiyi-vocab-progress-v1";
+const STREAK_KEY = "yiyi-vocab-streak-v1";
+const DAY_COUNT = 7;
+
+const state = {
+  track: "all",
+  day: 1,
+  view: "study",
+  index: 0,
+  revealed: false,
+  progress: loadJson(STORAGE_KEY, {}),
+  streak: loadJson(STREAK_KEY, { count: 0, lastDate: "" }),
+};
+
+const dayTitles = {
+  1: "第1天",
+  2: "第2天",
+  3: "第3天",
+  4: "第4天",
+  5: "第5天",
+  6: "第6天",
+  7: "第7天",
+};
+
+function loadJson(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+}
+
+function saveStreak() {
+  localStorage.setItem(STREAK_KEY, JSON.stringify(state.streak));
+}
+
+function itemsFor(track = state.track, day = state.day) {
+  return vocabItems.filter((item) => {
+    const sourceOk = track === "all" || item.source === track;
+    return sourceOk && item.day === day;
+  });
+}
+
+function reviewItems() {
+  return vocabItems.filter((item) => ["unknown", "maybe"].includes(state.progress[item.id]?.status));
+}
+
+function currentItems() {
+  return state.view === "review" ? reviewItems() : itemsFor();
+}
+
+function currentItem() {
+  const list = currentItems();
+  if (!list.length) return null;
+  state.index = Math.max(0, Math.min(state.index, list.length - 1));
+  return list[state.index];
+}
+
+function completionFor(list) {
+  const done = list.filter((item) => state.progress[item.id]?.status).length;
+  return { done, total: list.length, percent: list.length ? Math.round((done / list.length) * 100) : 0 };
+}
+
+function sourceText(item) {
+  return item.source === "basic" ? "基础" : "融合";
+}
+
+function statusText(status) {
+  return {
+    known: "认识",
+    maybe: "模糊",
+    unknown: "不认识",
+  }[status] ?? "新词";
+}
+
+function statusClass(id) {
+  return state.progress[id]?.status ?? "new";
+}
+
+function rate(status) {
+  const item = currentItem();
+  if (!item) return;
+  state.progress[item.id] = {
+    status,
+    at: new Date().toISOString(),
+  };
+  tickStreak();
+  saveProgress();
+  moveNext();
+}
+
+function tickStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.streak.lastDate === today) return;
+  state.streak = { count: Math.max(1, state.streak.count + 1), lastDate: today };
+  saveStreak();
+}
+
+function moveNext() {
+  const list = currentItems();
+  state.index = list.length ? (state.index + 1) % list.length : 0;
+  state.revealed = false;
+  render();
+}
+
+function speakCurrent() {
+  const item = currentItem();
+  if (!item || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(item.word);
+  utterance.lang = "en-US";
+  utterance.rate = 0.82;
+  window.speechSynthesis.speak(utterance);
+}
+
+function setTrack(track) {
+  state.track = track;
+  state.index = 0;
+  state.revealed = false;
+  render();
+}
+
+function setDay(day) {
+  state.day = day;
+  state.index = 0;
+  state.revealed = false;
+  render();
+}
+
+function setView(view) {
+  state.view = view;
+  state.index = 0;
+  state.revealed = view !== "study" ? true : state.revealed;
+  render();
+}
+
+function renderStudyCard(item, list, progress) {
+  if (!item) {
+    return `
+      <section class="empty-state">
+        <p class="eyebrow">今天没有这个来源的词</p>
+        <h2>换到“融合”或“全部”继续学</h2>
+        <button class="primary-action" data-track="all">看全部</button>
+      </section>
+    `;
+  }
+
+  const cardStatus = statusClass(item.id);
+  const shownMeaning = state.revealed || state.view !== "study";
+  return `
+    <section class="word-card ${cardStatus}">
+      <div class="card-meta">
+        <span>${statusText(state.progress[item.id]?.status)}</span>
+        <span>${item.indexInDay}/${list.length}</span>
+      </div>
+      <button class="word-audio" type="button" data-speak aria-label="朗读 ${item.word}">读</button>
+      <h1>${item.word}</h1>
+      <p class="phonetic">${item.phonetic}</p>
+      <button class="meaning ${shownMeaning ? "is-visible" : ""}" type="button" data-reveal>
+        <p>${shownMeaning ? item.meaning : "先回想中文意思，再点开确认"}</p>
+      </button>
+      <div class="detail-row">
+        <strong>例句</strong>
+        <p>${item.example}</p>
+      </div>
+      <div class="detail-row">
+        <strong>${item.source === "basic" ? "用法" : "提示"}</strong>
+        <p>${item.note}</p>
+      </div>
+      <div class="source-line">
+        <span>${sourceText(item)}</span>
+        <span>${item.date} · ${item.dayTitle}</span>
+      </div>
+    </section>
+    <section class="action-bar" aria-label="背诵反馈">
+      <button class="rate unknown" data-rate="unknown">
+        <strong>不认识</strong>
+        <span>需要加强</span>
+      </button>
+      <button class="rate maybe" data-rate="maybe">
+        <strong>模糊</strong>
+        <span>再巩固</span>
+      </button>
+      <button class="rate known" data-rate="known">
+        <strong>认识</strong>
+        <span>下一词</span>
+      </button>
+    </section>
+    <section class="drawer">
+      <div class="drawer-handle"></div>
+      <div class="drawer-summary">
+        <span>剩余 ${Math.max(0, progress.total - progress.done)} 词</span>
+        <div class="mini-progress"><span style="width:${progress.percent}%"></span></div>
+        <span>进度 ${progress.done}/${progress.total}</span>
+      </div>
+      <div class="word-list">
+        ${list.map((row, i) => `
+          <button class="word-row ${i === state.index ? "is-current" : ""}" data-jump="${i}">
+            <span class="row-number">${i + 1}</span>
+            <span class="row-word">${row.word}</span>
+            <span class="row-meaning">${row.meaning}</span>
+            <span class="row-tag ${statusClass(row.id)}">${sourceText(row)}</span>
+          </button>
+        `).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function renderProgress() {
+  const allDone = vocabItems.filter((item) => state.progress[item.id]?.status).length;
+  const known = vocabItems.filter((item) => state.progress[item.id]?.status === "known").length;
+  const maybe = vocabItems.filter((item) => state.progress[item.id]?.status === "maybe").length;
+  const unknown = vocabItems.filter((item) => state.progress[item.id]?.status === "unknown").length;
+  return `
+    <section class="progress-screen">
+      <p class="eyebrow">总进度</p>
+      <h2>已学习 ${allDone}/240 词</h2>
+      <div class="summary-grid">
+        <div><strong>${known}</strong><span>认识</span></div>
+        <div><strong>${maybe}</strong><span>模糊</span></div>
+        <div><strong>${unknown}</strong><span>不认识</span></div>
+      </div>
+      <div class="day-progress-list">
+        ${Array.from({ length: DAY_COUNT }, (_, i) => {
+          const day = i + 1;
+          const list = vocabItems.filter((item) => item.day === day);
+          const done = completionFor(list);
+          return `
+            <button class="day-progress" data-day="${day}" data-view="study">
+              <span>${dayTitles[day]} · ${vocabItems.find((item) => item.day === day)?.date}</span>
+              <strong>${done.done}/${done.total}</strong>
+              <i><b style="width:${done.percent}%"></b></i>
+            </button>
+          `;
+        }).join("")}
+      </div>
+      <button class="reset-button" data-reset>清空本机进度</button>
+    </section>
+  `;
+}
+
+function render() {
+  const list = currentItems();
+  const item = currentItem();
+  const progress = completionFor(list);
+  const app = document.getElementById("root");
+  const reviewCount = reviewItems().length;
+
+  app.innerHTML = `
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h2>${state.view === "review" ? "错词复习" : `${vocabItems.find((x) => x.day === state.day)?.date ?? "7月8日"} · ${dayTitles[state.day]}`}</h2>
+          <p>每日学习计划 <strong>${progress.done}/${progress.total}</strong> 词</p>
+        </div>
+        <button class="streak" data-view="progress">
+          <span>连胜</span>
+          <strong>${state.streak.count || 0}天</strong>
+        </button>
+      </header>
+
+      <nav class="day-tabs" aria-label="选择天数">
+        ${Array.from({ length: DAY_COUNT }, (_, i) => {
+          const day = i + 1;
+          const dayItems = vocabItems.filter((item) => item.day === day);
+          const dayProgress = completionFor(dayItems);
+          return `<button class="${state.day === day && state.view !== "review" ? "active" : ""}" data-day="${day}">${day}<span>${dayProgress.done}/${dayProgress.total}</span></button>`;
+        }).join("")}
+      </nav>
+
+      <nav class="track-tabs" aria-label="选择词源">
+        <button class="${state.track === "basic" ? "active" : ""}" data-track="basic">基础</button>
+        <button class="${state.track === "fusion" ? "active" : ""}" data-track="fusion">融合</button>
+        <button class="${state.track === "all" ? "active" : ""}" data-track="all">全部</button>
+        <button class="plan-button" data-view="progress">进度</button>
+      </nav>
+
+      ${state.view === "progress" ? renderProgress() : renderStudyCard(item, list, progress)}
+
+      <nav class="bottom-nav" aria-label="主要导航">
+        <button class="${state.view === "study" ? "active" : ""}" data-view="study">背诵</button>
+        <button class="${state.view === "review" ? "active" : ""}" data-view="review">错词 <span>${reviewCount}</span></button>
+        <button class="${state.view === "progress" ? "active" : ""}" data-view="progress">总结</button>
+      </nav>
+    </main>
+  `;
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("button");
+  if (!target) return;
+
+  if (target.dataset.track) setTrack(target.dataset.track);
+  if (target.dataset.day) setDay(Number(target.dataset.day));
+  if (target.dataset.view) setView(target.dataset.view);
+  if (target.dataset.rate) rate(target.dataset.rate);
+  if (target.dataset.jump !== undefined) {
+    state.index = Number(target.dataset.jump);
+    state.revealed = true;
+    render();
+  }
+  if (target.dataset.speak !== undefined) speakCurrent();
+  if (target.dataset.reveal !== undefined) {
+    state.revealed = true;
+    render();
+  }
+  if (target.dataset.reset !== undefined && confirm("确定清空这台手机上的学习进度吗？")) {
+    state.progress = {};
+    saveProgress();
+    render();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === " ") {
+    event.preventDefault();
+    state.revealed = !state.revealed;
+    render();
+  }
+  if (event.key === "ArrowRight") moveNext();
+});
+
+render();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+    </script>
+  </body>
+</html>
